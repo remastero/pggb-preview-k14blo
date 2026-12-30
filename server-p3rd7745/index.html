@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>PGGB 9.2.45 beta for your Taiko server</title><style>
+:root{color-scheme:light dark;--canvas:#f7f5f0;--surface:#ffffff;--subtle:#e8dfcf;--ink:#181819;--muted:#555046;
+--line:#d2c6b2;--accent:#79521a;--accent-hover:#614012;--on-accent:#fff;--soft:#eee5d4;--gold:#bca25b;
+--shadow:0 8px 24px #49381f14,0 0 0 1px #78644924;--radius:20px}
+@media (prefers-color-scheme: dark){:root{--canvas:#171719;--surface:#222225;--subtle:#2b2b2f;--ink:#f5f3ee;
+--muted:#b7b5b0;--line:#3b3b40;--accent:#d3a957;--accent-hover:#e1be78;--on-accent:#171719;--soft:#332c20;
+--shadow:0 12px 32px #0002}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 24px 56px}
+.brand{font-size:24px;font-weight:700;letter-spacing:-1.2px;line-height:1;margin:0 0 30px}
+.brand span{color:var(--accent)}
+.pill{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--accent);
+font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;vertical-align:4px}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.1;letter-spacing:-.035em;font-weight:600;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:17px}
+.intro{max-width:820px;margin:0 0 18px;font-size:17px}
+.callout{max-width:820px;background:var(--soft);border-radius:12px;padding:14px 18px;margin:0 0 8px}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.025em;font-weight:600;margin:46px 0 16px}
+.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:var(--radius);
+box-shadow:var(--shadow);padding:22px 22px 20px;display:flex;flex-direction:column;min-width:0}
+.card h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:600;margin:0 0 8px}
+.card p{margin:0 0 12px}
+.card ul{margin:0 0 4px;padding-left:20px}
+.card li{margin:0 0 8px}
+.card p a,.card li a{color:var(--accent)}
+.file{color:var(--muted);font-size:13px;margin:0 0 16px;overflow-wrap:anywhere}
+.btn{margin-top:auto;align-self:flex-start;display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:600;
+font-size:15px;text-decoration:none;border-radius:10px;padding:10px 18px}
+.btn:hover{background:var(--accent-hover)}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px;list-style:none;display:inline-flex;gap:6px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:700}
+details[open] summary::after{content:"\2212"}
+details[open] summary{margin-bottom:10px}
+details li,details p{font-size:15px}
+.wide{grid-column:1/-1}
+.cols2{columns:2;column-gap:40px}
+.cols2 li{break-inside:avoid}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.9em;background:var(--subtle);border-radius:6px;padding:1px 6px}
+pre{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:13px;line-height:1.6;background:var(--canvas);border:1px solid var(--line);
+border-radius:10px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.closing{margin:40px 0 0;font-size:17px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.dl{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.wrap{padding:22px 16px 44px}.cols2{columns:1}h2{margin-top:38px}}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.grid.two{grid-template-columns:1fr}}
+table.pal{width:100%;border-collapse:collapse;margin:6px 0 10px;font-size:15px}
+table.pal th,table.pal td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+table.pal th{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+table.pal td code{white-space:normal;overflow-wrap:anywhere}
+table.pal td pre{margin:0}
+table.pal .size{color:var(--muted);font-size:13px;white-space:nowrap}
+table.pal a{color:var(--accent);font-weight:600;overflow-wrap:anywhere}
+@media (max-width:640px){table.pal thead{display:none}table.pal tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.pal td{display:block;border:0;padding:2px 0}table.pal td:first-child{font-weight:650}}
+
+.card ol{margin:0 0 4px;padding-left:22px}
+.card h3+p:last-child{margin-bottom:0}
+.intro a,.closing a{color:var(--accent)}
+</style></head><body><main class="wrap"><div class="brand">remastero<span>.</span><span class="pill">Beta</span></div><h1>PGGB 9.2.45 beta for your Taiko server</h1><p class="sub">Three ways to play through the Taiko XDMI, with downloads and setup steps.</p><p class="intro">Nothing here needs to be installed on the Taiko, and you don't need administrator rights to start any of it. The three ways use the same DAC, so run only one at a time.</p><div class="callout"><strong>This page and its files are for you only.</strong> Please don't pass them on.</div><h2>Choose how to play</h2><div class="grid"><article class="card"><h3>1. Bit-perfect, on the Taiko</h3><p>The Taiko plays your files exactly as they are, with no volume, EQ or upsampling. Set the level at your DAC or amplifier. Use <strong>PGGB Server, Bit-perfect only</strong>.</p></article><article class="card"><h3>2. PGGB processing, on the Taiko</h3><p>The Taiko runs PGGB with upsampling, EQ and everything else, and you control it from a browser. The Taiko does all the processing. Use <strong>PGGB Server</strong>.</p></article><article class="card"><h3>3. PGGB on another computer</h3><p>PGGB does the processing on your Windows PC or Mac and sends the result over your network. The Taiko only plays it. Use <strong>PGGB-Audio-Link Lite</strong> on the Taiko and <strong>PGGB</strong> on the other computer.</p></article></div><h2>For the Taiko</h2><div class="grid dl"><article class="card"><p class="eyebrow">Way 1</p><h3>PGGB Server, Bit-perfect only</h3><p>Plays PCM and DSF files to your DAC bit for bit.</p><p class="file">PGGB-Server-Bit-perfect-9.2.45.zip · 87 MB</p><a class="btn" href="https://github.com/remastero/pggb-preview-k14blo/releases/download/server-9.2.45/PGGB-Server-Bit-perfect-9.2.45.zip" download>Download</a></article><article class="card"><p class="eyebrow">Way 2</p><h3>PGGB Server</h3><p>The complete PGGB without a window of its own.</p><p class="file">PGGB-Server-portable-9.2.45.zip · 140 MB</p><a class="btn" href="https://github.com/remastero/pggb-preview-k14blo/releases/download/server-9.2.45/PGGB-Server-portable-9.2.45.zip" download>Download</a></article><article class="card"><p class="eyebrow">Way 3</p><h3>PGGB-Audio-Link Lite</h3><p>Receives the music from PGGB on your other computer and plays it through the XDMI's ASIO driver.</p><p class="file">pggb-audio-link-asio-9.2.45-x86_64.exe · 0.7 MB</p><a class="btn" href="https://github.com/remastero/pggb-preview-k14blo/releases/download/server-9.2.45/pggb-audio-link-asio-9.2.45-x86_64.exe" download>Download</a></article></div><h2>For your other computer (way 3)</h2><div class="grid dl"><article class="card"><p class="eyebrow">Windows 10 and 11, 64-bit</p><h3>PGGB 9.2.45 beta for Windows</h3><p>Choose <strong>PGGB only</strong> in the installer. Your settings and Library are kept.</p><p class="file">pggb-v9-setup-9.2.45-x86_64.exe · 109 MB</p><a class="btn" href="https://github.com/remastero/pggb-preview-k14blo/releases/download/beta-9.2.45/pggb-v9-setup-9.2.45-x86_64.exe" download>Download</a></article><article class="card"><p class="eyebrow">Mac with Apple silicon (M1 and later)</p><h3>PGGB 9.2.45 beta for Mac</h3><p>Your settings and Library are kept. For an Intel Mac, keep using 9.2.43.</p><p class="file">PGGB-9.2.45-arm64.pkg · 151 MB</p><a class="btn" href="https://github.com/remastero/pggb-preview-k14blo/releases/download/beta-9.2.45/PGGB-9.2.45-arm64.pkg" download>Download</a></article></div><h2>Setup</h2><div class="grid" style="margin-bottom:18px"><article class="card wide"><h3>Ways 1 and 2: PGGB Server</h3><ol><li>Extract the <strong>PGGB Server</strong> folder to a place you can write to, for example <code>D:\PGGB Server</code>. If you want to try both servers, extract them to two different places. Keep the two folders inside it, <strong>PGGB</strong> and <strong>appdata</strong>, together.</li><li>In the PGGB folder, double-click <strong>PGGB Server.exe</strong>. Keep its window open. Closing it stops the server.</li><li>On the Taiko, open <code>http://localhost:8180</code> in a browser. On a phone, tablet or other computer, open the address shown in the server's window.</li><li>In the Remote, open <strong>About</strong>, then <strong>Activate</strong>, and enter your PGGB license.</li><li>In Settings &gt; Live &gt; Output devices, choose the <strong>Taiko XDMI (ASIO)</strong>. Set <strong>DSD transport</strong> to <strong>Native</strong>. The XDMI plays DSD only as Native.</li><li>In the Library, add your music folder or network share, then play.</li></ol><p><strong>If you already use an earlier PGGB Server:</strong> stop it and extract this one to a new place. To keep your settings and Library, copy everything from the old <strong>appdata</strong> folder into the new one before the first start. The old folder stays as your way back.</p><p><strong>If the Remote opens on the Taiko but not on your phone:</strong> Windows Firewall is blocking port 8180. Allowing it needs an administrator. Until then, use the Remote on the Taiko.</p></article></div><div class="grid" style="margin-bottom:18px"><article class="card wide"><h3>Way 3: PGGB-Audio-Link Lite</h3><ol><li>Copy the program to the Taiko and double-click it. Keep its window open.</li><li>On your other computer, install PGGB 9.2.45 beta.</li><li>In PGGB, go to Settings &gt; Live &gt; Output devices &gt; Network Devices &gt; PAL. Enter the Taiko's address and select the <strong>Taiko XDMI (ASIO)</strong>. Scan doesn't find Lite, so the address is needed.</li><li>On the same page, you can turn on <strong>Prefetch music into the endpoint</strong>. PGGB then sends the music ahead of time and the Taiko plays it from memory.</li></ol><p><strong>If PGGB can't connect:</strong> Windows Firewall on the Taiko may be blocking port 47470. Allowing it needs an administrator.</p><p>Lite says at the start that Kernel Streaming outputs are off. Leave them off for the XDMI and use ASIO.</p></article></div><h2>What to try</h2><div class="grid" style="margin-bottom:18px"><article class="card wide"><ul><li>Play a few albums in each way you want to use: PCM at different rates and DSD. Listen for clicks, gaps or a missing start or end of a track.</li><li>Pause, seek, skip to the next track and stop, with PCM and with DSD.</li><li>Play a DSD track right after a PCM track, and the other way round.</li><li><strong>Way 2:</strong> try the output rate and precision you would like to use. PGGB measures the Taiko's speed and shows only the rates it can process. Does it play without interruptions?</li><li><strong>Way 3:</strong> play for a while with Prefetch on, then off. Is there any difference in how it plays?</li></ul></article></div><h2>Reporting a problem</h2><div class="grid" style="margin-bottom:18px"><article class="card wide"><ul><li>Tell us which way you used, the format and rate of the music, and what happened.</li><li><strong>Ways 1 and 2:</strong> in the Remote, go to <strong>Settings &gt; Live &gt; Logs and statistics</strong> and turn on <strong>Log diagnostics</strong>. Reproduce the problem and stop the server. Then zip the folder <code>appdata\logs</code> and send it to us.</li><li><strong>Way 3:</strong> do the same in PGGB on your other computer, then press <strong>Export logs</strong> on that page and send us the ZIP it saves on your Desktop. Please also send a picture of Lite's window on the Taiko.</li><li>To remove a server, stop it and delete its <strong>PGGB Server</strong> folder. To remove Lite, close its window and delete the program.</li></ul></article></div><p class="closing">The <a href="https://remastero.github.io/pggb-preview-k14blo/beta/">beta page</a> lists what is new since the last beta, 9.2.44. Thank you for testing.</p></main></body></html>
